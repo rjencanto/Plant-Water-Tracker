@@ -572,74 +572,27 @@ function toggleWater(index) {
 }
 
 
-const defaultPlantImages = [
-    "image/default.jpg",
-    "image/default2.jpeg",
-    "image/default3.avif",
-    "image/default4.jpeg",
-    "image/default5.jpeg"
-];
 
-function getRandomPlantImage() {
-    const randomIndex = Math.floor(
-        Math.random() * defaultPlantImages.length
-    );
 
-    return defaultPlantImages[randomIndex];
-}
-
-async function addNewPlant() {
-
+function addNewPlant() {
     const nameInput = document.getElementById('plantName');
-
+    
     if (nameInput.value.trim() === "") {
         alert("Please enter a plant name!");
-        return;
+        return; 
     }
 
-    const newPlant = {
-    name: nameInput.value.trim(),
-    water: "100ml",
-    watered: false,
-    image: getRandomPlantImage()
-};
-
-    /*const newPlant = {
-        name: nameInput.value,
-        water: "100ml",
-        watered: false,
-        image: "image/default.jpg"
-    };
-    */
-
-    try {
-
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(newPlant)
-        });
-
-        if (!response.ok) {
-            throw new Error("Failed to add plant");
-        }
-
-        alert("Plant added successfully!");
-
-        // Reload data from backend
-        await fetchPlants();
-
-    } catch (error) {
-
-        console.error("Error adding plant:", error);
-        alert("Unable to add plant.");
-    }
+    plants.push({ 
+        name: nameInput.value, 
+        water: "100ml", 
+        watered: false 
+    });
+    
+    showPage('home'); 
 }
 
 
 
 // Load Home by default
-// Load plants from backend
-fetchPlants();
+showPage('home');
+
